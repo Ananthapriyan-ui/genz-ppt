@@ -1,0 +1,12 @@
+src/components/auth/AuthGuard.tsx(1,1): error TS6192: All imports in import declaration are unused.
+src/components/layouts/DashboardLayout.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/layouts/EditorLayout.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/ConceptReviewPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/DashboardPage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/LandingPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/LoadingScreenPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/NotFoundPage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/ProfilePage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/PromptInputPage.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/ProUpgradePage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/pages/SettingsPage.tsx(1,1): error TS6133: 'React' is declared but its value is never read.

@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 30% 5%; /* #08080F dark base */
+    --foreground: 0 0% 100%;
+    --card: 240 26% 10%; /* #12121F */
+    --card-foreground: 0 0% 100%;
+    --popover: 240 26% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 262 83% 58%; /* Purple #7C3AED */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 81% 60%; /* Pink #EC4899 */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 65%; /* #A1A1AA */
+    --accent: 25 95% 53%; /* Orange #F97316 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 18%;
+    --input: 240 20% 18%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+}
+
+/* Custom Gradients and Animations */
+.glass-panel {
+  @apply bg-card/80 backdrop-blur-md border border-white/10 shadow-xl;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+}
+
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-primary via-secondary to-accent hover:opacity-90 transition-opacity;
+}
+
+.animated-border {
+  position: relative;
+  border-radius: var(--radius);
+  background: padding-box var(--card);
+}
+
+.animated-border::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    hsl(var(--primary)),
+    hsl(var(--secondary)),
+    hsl(var(--accent))
+  );
+  z-index: -1;
+  border-radius: calc(var(--radius) + 2px);
+  animation: shimmer 4s linear infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

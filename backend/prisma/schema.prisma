@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String         @id @default(uuid())
+  name              String
+  email             String         @unique
+  password          String?
+  avatar            String?
+  isVerified        Boolean        @default(false)
+  otpCode           String?
+  otpExpiry         DateTime?
+  plan              Plan           @default(FREE)
+  planExpiresAt     DateTime?
+  razorpayCustomerId String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  presentations     Presentation[]
+  payments          Payment[]
+}
+
+enum Plan {
+  FREE
+  PRO
+}
+
+model Presentation {
+  id          String   @id @default(uuid())
+  title       String
+  prompt      String
+  tone        String   @default("professional")
+  language    String   @default("English")
+  slideCount  Int      @default(10)
+  theme       String   @default("dark-neon")
+  slides      Slide[]
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isPublic    Boolean  @default(false)
+  shareToken  String?  @unique
+  viewCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Slide {
+  id              String       @id @default(uuid())
+  presentationId  String
+  presentation    Presentation @relation(fields: [presentationId], references: [id], onDelete: Cascade)
+  order           Int
+  title           String
+  content         String[]
+  speakerNotes    String?
+  imageKeyword    String?
+  imageUrl        String?
+  layout          String       @default("title-content")
+  bgColor         String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id])
+  razorpayOrderId   String
+  razorpayPaymentId String?
+  amount            Int      @default(10000)
+  currency          String   @default("INR")
+  status            String   @default("pending")
+  createdAt         DateTime @default(now())
+}
